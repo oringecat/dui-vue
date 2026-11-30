@@ -1,10 +1,10 @@
 <template>
     <pc-view>
         <template #header>
-            <app-filter :options="filterOptions" @submit="loadData(LoadMode.Reset)" />
+            <app-filter :options="filterOptions" @submit="loadData(1)" />
         </template>
         <app-table :data="dataList" :columns="tableColumns" :context-menus="contextMenus" :loading="loading"
-            @refresh="loadData(LoadMode.Current)">
+            @refresh="loadData(pageIndex)">
             <template #toolbar>
                 <app-action :actions="getActions('product-list-add')" />
             </template>
@@ -22,7 +22,6 @@
 
 <script lang="ts" setup>
 import { createProductList } from '@/services/api/product'
-import { LoadMode } from '@/constants/common'
 import { useDataTable, useDataFilter } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
 import type { TableColumn } from '@pc/components/ui/column-setting'
@@ -40,7 +39,7 @@ const { actionComponent, contextMenus, getActions, getRestActions } = useAuthCom
     }
 })
 
-const { dataList, pageIndex, pageSize, pageTotal, hasData, updateItems } = useDataTable<Product.ProductListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, goToPage, updateItems } = useDataTable<Product.ProductListItem>()
 
 const { loading, fetch } = createProductList({
     data: {
@@ -85,14 +84,13 @@ const { filterOptions, queryParams } = useDataFilter<Product.ProductListRequest>
     ]
 })
 
-const loadData = (mode = LoadMode.Cache) => {
-    if (mode === LoadMode.Cache && hasData.value) return
-    if (mode === LoadMode.Reset) pageIndex.value = 1
-
-    fetch({
-        pageIndex: pageIndex.value,
-        pageSize: pageSize.value,
-        ...queryParams.value
-    })
+const loadData = (page = 0) => {
+    if (goToPage(page)) {
+        fetch({
+            pageIndex: pageIndex.value,
+            pageSize: pageSize.value,
+            ...queryParams.value
+        })
+    }
 }
 </script>

@@ -12,12 +12,6 @@ export const valueTypeOptions: Readonly<Common.SelectOption[]> = [
     { label: '数字', value: ValueType.Number }
 ]
 
-export enum LoadMode {
-    Cache = -1,   // 缓存复用不刷新
-    Current = 0,  // 保持页码并刷新
-    Reset = 1     // 重置页码并刷新
-}
-
 // 图片类型
 export const ImageTypes: Readonly<string[]> = [
     'image/jpeg',

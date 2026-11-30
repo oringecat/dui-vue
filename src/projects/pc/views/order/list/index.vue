@@ -12,7 +12,6 @@
 </template>
 
 <script lang="ts" setup>
-import { LoadMode } from '@/constants/common'
 import { createOrderList } from '@/services/api/order'
 import { useDataTable } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
@@ -31,7 +30,7 @@ const { actionComponent, contextMenus, hasRestAction, getRestActions } = useAuth
     authCode: props.componentId
 })
 
-const { dataList, pageIndex, pageSize, pageTotal, hasData, updateItems } = useDataTable<Order.OrderListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, goToPage, updateItems } = useDataTable<Order.OrderListItem>()
 
 const { loading, fetch } = createOrderList({
     manual: true,
@@ -52,18 +51,17 @@ const tableColumns: TableColumn<Order.OrderListItem>[] = [
     { field: 'action', label: '操作', fixed: 'right', width: 160, visibility: () => hasRestAction.value }
 ]
 
-const loadData = (mode = LoadMode.Cache) => {
-    if (mode === LoadMode.Cache && hasData.value) return
-    if (mode === LoadMode.Reset) pageIndex.value = 1
-
-    fetch({
-        pageIndex: pageIndex.value,
-        pageSize: pageSize.value,
-        ...props.queryParams
-    })
+const loadData = (page = 0) => {
+    if (goToPage(page)) {
+        fetch({
+            pageIndex: pageIndex.value,
+            pageSize: pageSize.value,
+            ...props.queryParams
+        })
+    }
 }
 
 defineExpose({
-    query: () => loadData(LoadMode.Reset)
+    query: () => loadData(1)
 })
 </script>

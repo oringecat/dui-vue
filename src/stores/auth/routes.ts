@@ -267,7 +267,13 @@ export function getAuthRoutes(authCodes?: string[]) {
                     authType: AuthType.Route,
                     url: '/admin/list',
                     component: () => import('@pc/views/admin/list/index.vue'),
-                    children: [
+                    children: [{
+                            code: 'admin-list-add',
+                            title: '新增',
+                            authType: AuthType.Action,
+                            component: () => import('@pc/views/admin/list/edit/index.vue'),
+                            icon: 'Plus'
+                        },
                         {
                             code: 'admin-list-details',
                             title: '详情',

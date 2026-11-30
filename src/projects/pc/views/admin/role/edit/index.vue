@@ -18,7 +18,7 @@
                         <el-tree ref="treeRef" :data="treeData" node-key="code" :props="{ label: 'title' }"
                             show-checkbox @check="nodeCheck" />
                     </el-card>
-                    <el-text type="info">已选 {{ formData.authCodes.length }} 项目</el-text>
+                    <el-text type="info">已选 {{ formData.authCodes.length }} 项</el-text>
                 </el-form-item>
             </el-form>
         </div>

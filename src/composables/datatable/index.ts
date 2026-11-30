@@ -1,4 +1,4 @@
-import { reactive, shallowReactive, shallowRef, computed, toRefs } from 'vue'
+import { reactive, shallowReactive, shallowRef, computed, toRefs, watch } from 'vue'
 import type { DataTableOptions, FilterOptions, FilterItem, FormOptions } from './types'
 
 // 自适应全量和接口分页数据
@@ -107,19 +107,31 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
     // 下一页（滚动加载模式用）
     const nextPage = (refreshing = false) => {
         isRefreshing.value = refreshing
-
         if (refreshing) {
             state.pageIndex = 1
             return true
         }
-
         if (state.pageIndex < pageCount.value) {
             state.pageIndex++
             return true
         }
-
         return false
     }
+
+    // 跳转到指定页
+    const goToPage = (page = 0) => {
+        if (page) {
+            state.pageIndex = page
+            return true
+        }
+        return !hasData.value
+    }
+
+    watch(() => state.pageSize, () => {
+        if (!isFullData.value) {
+            rawData.clear()
+        }
+    }, { flush: 'sync' })
 
     return {
         pageTotal,
@@ -133,6 +145,7 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
         updateItems,
         prevPage,
         nextPage,
+        goToPage,
         ...toRefs(state)
     }
 }

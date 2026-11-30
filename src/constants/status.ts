@@ -6,8 +6,8 @@ export enum EnableStatus {
 }
 
 export const enableStatusOptions: Readonly<Common.SelectOption[]> = [
-    { label: '停用', value: EnableStatus.Disabled },
-    { label: '启用', value: EnableStatus.Enabled }
+    { label: '启用', value: EnableStatus.Enabled },
+    { label: '停用', value: EnableStatus.Disabled }
 ]
 
 export const getEnableStatusLabel = createLabelGetter(enableStatusOptions)

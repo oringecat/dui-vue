@@ -75,7 +75,7 @@ export function useAuthComponents<T extends object>(options: Partial<AuthCompone
 
                 result.push({
                     code: a.code,
-                    title: resolveTitle(a),
+                    title: resolveTitle(a, ...ctx),
                     icon: a.icon,
                     className: a.className,
                     disabled: ctx.length ? disabled?.(...ctx) : false,
@@ -89,7 +89,7 @@ export function useAuthComponents<T extends object>(options: Partial<AuthCompone
                         }
                     }
                 })
-                
+
                 usedCodes.add(a.code)
             }
             return result

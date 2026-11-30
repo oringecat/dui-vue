@@ -88,6 +88,7 @@ declare namespace User {
         id: number;
         roleId: number;
         userName: string;
+        realName: string;
         avatar: string;
         status: number;
         loginIp: string;

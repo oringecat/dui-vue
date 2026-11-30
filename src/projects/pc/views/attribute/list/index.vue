@@ -1,7 +1,7 @@
 <template>
     <pc-view>
         <template #header>
-            <app-filter :options="filterOptions" @submit="loadData(LoadMode.Reset)" />
+            <app-filter :options="filterOptions" @submit="loadData(1)" />
         </template>
         <app-table :data="dataList" :columns="tableColumns" v-loading="attributeStore.loading">
             <template #toolbar>
@@ -21,7 +21,6 @@
 
 <script lang="ts" setup>
 import { watch } from 'vue'
-import { LoadMode } from '@/constants/common'
 import { useDataTable, useDataFilter } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
 import type { TableColumn } from '@pc/components/ui/column-setting'
@@ -36,7 +35,7 @@ const attributeStore = useAttributeStore()
 
 const { actionComponent, getActions, getRestActions } = useAuthComponents<Attribute.AttributeItem>()
 
-const { dataList, pageIndex, pageSize, pageTotal, hasData, localFilterParams, updateItems } = useDataTable<Attribute.AttributeItem>()
+const { dataList, pageIndex, pageSize, pageTotal, localFilterParams, goToPage, updateItems } = useDataTable<Attribute.AttributeItem>()
 
 const tableColumns: TableColumn<Attribute.AttributeItem>[] = [
     { field: 'id', label: 'ID' },
@@ -66,10 +65,10 @@ const { filterOptions, queryParams } = useDataFilter<Attribute.AttributeItem>({
     ]
 })
 
-const loadData = (mode = LoadMode.Cache) => {
-    if (mode === LoadMode.Cache && hasData.value) return
-    if (mode === LoadMode.Reset) pageIndex.value = 1
-    localFilterParams.value = queryParams.value
+const loadData = (page = 0) => {
+    if (goToPage(page)) {
+        localFilterParams.value = queryParams.value
+    }
 }
 
 watch(() => attributeStore.attributes, (items) => { updateItems(items) }, {

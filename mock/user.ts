@@ -1,6 +1,6 @@
 import type { MockMethod } from 'vite-plugin-mock'
 import { parse } from 'url'
-import { mockResponse, serviceConfig } from './mock-utils'
+import { mockResponse, randomInt, serviceConfig } from './mock-utils'
 
 const adminRoles: User.AdminRoleItem[] = [
     {
@@ -94,6 +94,32 @@ export default [
                 message: 'ok',
                 data,
                 total
+            })
+        }
+    },
+    {
+        url: serviceConfig.apiUrl + '/admin/list',
+        method: 'get',
+        rawResponse: (req, res) => {
+            const roleIds = [-1, 1000, 1100, 1110, 1120, 1200, 1300, 2000, 3000, 4000]
+
+            const data: User.AdminListItem[] = Array.from({ length: 5 }, (_, i) => ({
+                id: 1000 + i,
+                roleId: roleIds[i % roleIds.length] ?? -1,
+                userName: `admin${String(i + 1).padStart(2, '0')}`,
+                realName: '@cname()',
+                avatar: `https://picsum.photos/seed/admin${i + 1}`,
+                status: randomInt(0, 1),
+                loginIp: `${randomInt(1, 255)}.${randomInt(0, 255)}.${randomInt(0, 255)}.${randomInt(1, 255)}`,
+                loginTime: Date.now() - randomInt(1, 720) * 3600000,
+                loginCount: randomInt(0, 200)
+            }))
+
+            mockResponse(res, {
+                code: 200,
+                message: 'ok',
+                data,
+                total: data.length
             })
         }
     },

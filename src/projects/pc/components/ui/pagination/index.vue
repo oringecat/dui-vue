@@ -7,7 +7,6 @@
 </template>
 
 <script lang="ts" setup>
-import { LoadMode } from '@/constants/common'
 
 const props = defineProps({
     // 总条数
@@ -28,22 +27,22 @@ const props = defineProps({
 })
 
 const emit = defineEmits<{
-    'update:currentPage': [index: number]
+    'update:currentPage': [page: number]
     'update:pageSize': [size: number]
-    change: [mode: LoadMode]
+    change: []
 }>()
 
 const handleSizeChange = (size: number) => {
     emit('update:pageSize', size)
 
     if (props.total > 0) {
-        handleCurrentChange(1, LoadMode.Reset)
+        handleCurrentChange(1)
     }
 }
 
-const handleCurrentChange = (index: number, mode = LoadMode.Cache) => {
-    emit('update:currentPage', index)
-    emit('change', mode)
+const handleCurrentChange = (page: number) => {
+    emit('update:currentPage', page)
+    emit('change')
 }
 </script>
 
