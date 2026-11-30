@@ -34,7 +34,7 @@ import AppAction from '@pc/components/ui/action/index.vue'
 
 const { actionComponent, contextMenus, getActions, getRestActions } = useAuthComponents<User.AdminListItem>()
 
-const { dataList, pageIndex, pageSize, pageTotal, goToPage, updateItems } = useDataTable<User.AdminListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDataTable<User.AdminListItem>()
 
 const { loading, fetch } = createAdminList({
     data: {
@@ -76,7 +76,7 @@ const { filterOptions, queryParams } = useDataFilter<User.AdminListRequest>({
 })
 
 const loadData = (page = 0) => {
-    if (goToPage(page)) {
+    if (toPage(page)) {
         fetch({
             pageIndex: pageIndex.value,
             pageSize: pageSize.value,

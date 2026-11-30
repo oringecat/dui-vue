@@ -35,7 +35,7 @@ const attributeStore = useAttributeStore()
 
 const { actionComponent, getActions, getRestActions } = useAuthComponents<Attribute.AttributeItem>()
 
-const { dataList, pageIndex, pageSize, pageTotal, localFilterParams, goToPage, updateItems } = useDataTable<Attribute.AttributeItem>()
+const { dataList, pageIndex, pageSize, pageTotal, localFilterParams, toPage, updateItems } = useDataTable<Attribute.AttributeItem>()
 
 const tableColumns: TableColumn<Attribute.AttributeItem>[] = [
     { field: 'id', label: 'ID' },
@@ -66,7 +66,7 @@ const { filterOptions, queryParams } = useDataFilter<Attribute.AttributeItem>({
 })
 
 const loadData = (page = 0) => {
-    if (goToPage(page)) {
+    if (toPage(page)) {
         localFilterParams.value = queryParams.value
     }
 }

@@ -39,7 +39,7 @@ const { actionComponent, contextMenus, getActions, getRestActions } = useAuthCom
     }
 })
 
-const { dataList, pageIndex, pageSize, pageTotal, goToPage, updateItems } = useDataTable<Product.ProductListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDataTable<Product.ProductListItem>()
 
 const { loading, fetch } = createProductList({
     data: {
@@ -85,7 +85,7 @@ const { filterOptions, queryParams } = useDataFilter<Product.ProductListRequest>
 })
 
 const loadData = (page = 0) => {
-    if (goToPage(page)) {
+    if (toPage(page)) {
         fetch({
             pageIndex: pageIndex.value,
             pageSize: pageSize.value,

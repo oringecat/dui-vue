@@ -30,7 +30,7 @@ const { actionComponent, contextMenus, hasRestAction, getRestActions } = useAuth
     authCode: props.componentId
 })
 
-const { dataList, pageIndex, pageSize, pageTotal, goToPage, updateItems } = useDataTable<Order.OrderListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDataTable<Order.OrderListItem>()
 
 const { loading, fetch } = createOrderList({
     manual: true,
@@ -52,7 +52,7 @@ const tableColumns: TableColumn<Order.OrderListItem>[] = [
 ]
 
 const loadData = (page = 0) => {
-    if (goToPage(page)) {
+    if (toPage(page)) {
         fetch({
             pageIndex: pageIndex.value,
             pageSize: pageSize.value,

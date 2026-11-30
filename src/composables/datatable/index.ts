@@ -16,7 +16,7 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
     const matchesFilter = (row: T) => {
         const entries = Object.entries(localFilterParams.value)
         return entries.every(([key, value]) => {
-            if (value) {
+            if (value != null && value !== '') {
                 const rowValue = Reflect.get(row, key)
                 // 模糊匹配（暂不考虑 value 和 rowValue 为数组的情况）
                 return String(rowValue).toLowerCase().includes(String(value).toLowerCase())
@@ -90,9 +90,9 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
             rawData.clear()
         }
 
-        isRefreshing.value = false
         rawTotal.value = total || data.length
         rawData.set(state.pageIndex, data)
+        isRefreshing.value = false
     }
 
     // 上一页（滚动加载模式用）
@@ -119,7 +119,7 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
     }
 
     // 跳转到指定页
-    const goToPage = (page = 0) => {
+    const toPage = (page = 0) => {
         if (page) {
             state.pageIndex = page
             return true
@@ -145,7 +145,7 @@ export function useDataTable<T extends object>(options: DataTableOptions = {}) {
         updateItems,
         prevPage,
         nextPage,
-        goToPage,
+        toPage,
         ...toRefs(state)
     }
 }
