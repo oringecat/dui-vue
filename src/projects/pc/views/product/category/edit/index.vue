@@ -1,14 +1,14 @@
 <template>
     <app-dialog :title="authTitle" :show="show" @closed="emit('closed', refresh)">
         <el-form class="el-form--vertical" :model="formData">
-            <el-form-item label="所属分类">
+            <el-form-item label="所属类目">
                 <el-tree-select v-model="formData.parentId" :data="treeData" :props="{ label: 'categoryName' }"
                     node-key="id" :expand-on-click-node="false" check-strictly default-expand-all />
             </el-form-item>
-            <el-form-item label="分类编码">
+            <el-form-item label="类目编码">
                 <el-input v-model="formData.code" />
             </el-form-item>
-            <el-form-item label="分类名称">
+            <el-form-item label="类目名称">
                 <el-input v-model="formData.categoryName" />
             </el-form-item>
         </el-form>
@@ -40,7 +40,7 @@ const treeData = computed(() => {
         id: 0,
         parentId: 0,
         code: '',
-        categoryName: '一级分类',
+        categoryName: '一级类目',
         attrs: [],
         sales: [],
         status: 1,

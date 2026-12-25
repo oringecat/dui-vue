@@ -16,7 +16,6 @@ declare namespace Attribute {
         name: string;
         groupId: number;
         values: AttributeValue[];
-        multiple: boolean; // 是否多选
         updateTime: number;
     }
 

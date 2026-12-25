@@ -21,6 +21,7 @@
 </template>
 
 <script lang="ts" setup>
+import { ShelfStatus, shelfStatusOptions, getShelfStatusLabel } from '@/constants/status'
 import { createProductList } from '@/services/api/product'
 import { useDataTable, useDataFilter } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
@@ -33,9 +34,9 @@ import AppAction from '@pc/components/ui/action/index.vue'
 
 const { actionComponent, contextMenus, getActions, getRestActions } = useAuthComponents<Product.ProductListItem>({
     rowActions: {
-        'product-list-shelve': { visibility: (row) => row.status === 2 },
-        'product-list-unshelve': { visibility: (row) => row.status === 1 },
-        'product-list-delete': { disabled: (row) => row.status === 1 }
+        'product-list-shelve': { visibility: (row) => row.status === ShelfStatus.Down },
+        'product-list-unshelve': { visibility: (row) => row.status === ShelfStatus.Up },
+        'product-list-delete': { disabled: (row) => row.status === ShelfStatus.Up }
     }
 })
 
@@ -54,7 +55,7 @@ const { loading, fetch } = createProductList({
 const tableColumns: TableColumn<Product.ProductListItem>[] = [
     { field: 'id', label: 'ID' },
     { field: 'title', label: '标题' },
-    { field: 'status', label: '状态' },
+    { field: 'status', label: '状态', formatValue: (row) => getShelfStatusLabel(row.status) },
     { field: 'createTime', label: '更新', formatValue: (row) => dayjs(row.createTime).format('YYYY-MM-DD HH:mm:ss') },
     { field: 'action', label: '操作', fixed: 'right', width: 180 }
 ]
@@ -67,15 +68,12 @@ const { filterOptions, queryParams } = useDataFilter<Product.ProductListRequest>
         },
         {
             field: 'categoryId',
-            label: '分类'
+            label: '类目'
         },
         {
             field: 'status',
             label: '状态',
-            options: () => [
-                { label: '已上架', value: 1 },
-                { label: '已下架', value: 2 }
-            ]
+            options: () => shelfStatusOptions
         }
     ],
     buttons: [

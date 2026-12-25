@@ -17,7 +17,6 @@ export default [
                         { id: 1003, value: '极光蓝' },
                         { id: 1004, value: '樱粉金' },
                     ],
-                    multiple: true,
                     updateTime: Date.now(),
                 },
                 {
@@ -29,7 +28,6 @@ export default [
                         { id: 1012, value: '256GB' },
                         { id: 1013, value: '512GB' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -41,7 +39,6 @@ export default [
                         { id: 1022, value: '移动5G' },
                         { id: 1023, value: '联通5G' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -54,7 +51,6 @@ export default [
                         { id: 2003, value: '五香' },
                         { id: 2004, value: '烧烤' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -67,7 +63,6 @@ export default [
                         { id: 2013, value: '500g' },
                         { id: 2014, value: '1kg' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -78,7 +73,6 @@ export default [
                         { id: 1031, value: '6.1英寸' },
                         { id: 1032, value: '6.7英寸' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -89,7 +83,6 @@ export default [
                         { id: 1041, value: 'iOS' },
                         { id: 1042, value: 'Android' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
                 {
@@ -100,7 +93,6 @@ export default [
                         { id: 2021, value: '中国' },
                         { id: 2022, value: '进口' },
                     ],
-                    multiple: false,
                     updateTime: Date.now(),
                 },
             ]

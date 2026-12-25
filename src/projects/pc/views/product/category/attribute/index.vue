@@ -65,7 +65,7 @@ const formData = reactive(props.record.attrs.map((attr) => ({ ...attr })))
 
 const tableColumns: TableColumn<Product.CategoryAttr>[] = [
     { field: 'attributeName', label: '属性', width: 100 },
-    { field: 'valueType', label: '填写方式', width: 200 },
+    { field: 'valueType', label: '输入方式', width: 200 },
     { field: 'required', label: '必填项' },
     { field: 'action', label: '操作' }
 ]

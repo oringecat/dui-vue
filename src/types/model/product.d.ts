@@ -57,12 +57,12 @@ declare global {
             attributeId: number;
             attributeValue: string;
         }
-        
+
         interface ProductSpuListRequest {
             productId: number;
         }
 
-        /** 标准化商品单元列表 */
+        /** 销售单元列表 */
         interface ProductSpuItem {
             id: number;
             code: string;
@@ -97,7 +97,7 @@ declare global {
             status?: number;
         }
 
-        /** 商品分类列表 */
+        /** 商品类目列表 */
         interface CategoryItem {
             id: number;
             parentId: number;

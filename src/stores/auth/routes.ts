@@ -144,7 +144,7 @@ export function getAuthRoutes(authCodes?: string[]) {
                 },
                 {
                     code: 'product-category',
-                    title: '商品分类',
+                    title: '商品类目',
                     authType: AuthType.Route,
                     url: '/product/category',
                     component: () => import('@pc/views/product/category/index.vue'),

@@ -49,7 +49,7 @@ const { loading, fetch } = createCategoryList({
 })
 
 const tableColumns: TableColumn<Product.CategoryItem>[] = [
-    { field: 'categoryName', label: '分类名称' },
+    { field: 'categoryName', label: '类目名称' },
     { field: 'code', label: '编码' },
     { field: 'attrs', label: '基础属性' },
     { field: 'sales', label: '销售属性' },

@@ -34,7 +34,7 @@ export function createProductUpdate(options?: ApiOptions<{ req: Product.ProductD
 }
 
 /**
- * 获取标准商品化单元列表
+ * 获取销售单元列表
  */
 export function createProductSpuList(options?: ApiOptions<{ req: Product.ProductSpuListRequest; res: Product.ProductSpuItem[]; }>) {
   return http.createRequest({
@@ -45,7 +45,7 @@ export function createProductSpuList(options?: ApiOptions<{ req: Product.Product
 }
 
 /**
- * 新增/更新标准商品化单元
+ * 新增/更新销售单元
  */
 export function createProductSpuUpdate(options: ApiOptions<{ req: Product.ProductSpuItem[]; }>) {
   return http.createRequest({
@@ -56,7 +56,7 @@ export function createProductSpuUpdate(options: ApiOptions<{ req: Product.Produc
 }
 
 /**
- * 获取分类列表
+ * 获取类目列表
  */
 export function createCategoryList(options?: ApiOptions<{ req: Product.CategoryListRequest; res: Product.CategoryItem[]; }>) {
   return http.createRequest({
@@ -67,7 +67,7 @@ export function createCategoryList(options?: ApiOptions<{ req: Product.CategoryL
 }
 
 /**
- * 更新分类销售属性
+ * 更新类目销售属性
  */
 export function createCategorySaleUpdate(options?: ApiOptions<{ req: Product.CategorySale[]; }>) {
   return http.createRequest({

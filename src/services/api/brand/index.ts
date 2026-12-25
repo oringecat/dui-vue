@@ -13,7 +13,7 @@ export function createBrandList(options?: ApiOptions<{ req: Brand.BrandListReque
 }
 
 /**
- * 获取分类列表
+ * 获取品牌分类列表
  */
 export function createCategoryList(options?: ApiOptions<{ req: Brand.CategoryListRequest; res: Brand.CategoryItem[]; }>) {
   return http.createRequest({

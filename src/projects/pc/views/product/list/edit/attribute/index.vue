@@ -12,16 +12,17 @@
                     <td>{{ item.attribute.name }}</td>
                     <td>
                         <el-select
-                            :model-value="item.attribute.multiple ? toArray(productAttrs[item.attributeId]) : productAttrs[item.attributeId]"
+                            :model-value="item.valueType === ValueType.Multiple ? toArray(productAttrs[item.attributeId]) : productAttrs[item.attributeId]"
                             @update:model-value="(val) => onChange(item.attributeId, val)"
-                            :multiple="item.attribute.multiple" placeholder="选填"
-                            v-if="item.valueType === ValueType.Enum">
+                            :multiple="item.valueType === ValueType.Multiple" :placeholder="item.required ? '必填' : '选填'"
+                            v-if="item.valueType === ValueType.Single || item.valueType === ValueType.Multiple">
                             <el-option v-for="{ id, value } in item.attribute.values" :key="id" :value="value"
                                 :label="value" />
                         </el-select>
                         <el-input :type="item.valueType === ValueType.Number ? 'number' : 'text'"
                             :model-value="productAttrs[item.attributeId]"
-                            @update:model-value="(val) => onChange(item.attributeId, val)" placeholder="选填" v-else />
+                            @update:model-value="(val) => onChange(item.attributeId, val)"
+                            :placeholder="item.required ? '必填' : '选填'" v-else />
                     </td>
                 </tr>
             </tbody>

@@ -1,5 +1,5 @@
 <template>
-    <app-dialog class="product-spu" title="规格" width="960" :show="show" :loading="loading">
+    <app-dialog class="product-spu" title="编辑" width="960" :show="show" :loading="loading">
         <el-form class="el-form--vertical" :model="formData" label-width="auto">
             <el-form-item label="名称">
                 <el-input v-model="formData.spuName" placeholder="请输入" />
@@ -99,7 +99,7 @@
                     </table>
                 </el-scrollbar>
             </el-form-item>
-            <el-form-item label="规格描述">
+            <el-form-item label="单元描述">
                 <div class="g-wangeditor simple">
                     <Toolbar class="g-wangeditor__toolbar" mode="simple" :editor="editorRef" />
                     <Editor class="g-wangeditor__editor" v-model="formData.spuContent" @onCreated="handleCreated" />

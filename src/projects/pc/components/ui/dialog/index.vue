@@ -1,6 +1,6 @@
 <template>
     <el-dialog ref="dialogRef" class="dui-dialog" v-model="visible" :width="width" :close-on-click-modal="false"
-        :close-on-press-escape="false" align-center @closed="onClosed">
+        :close-on-press-escape="false" :style="styles" align-center @closed="onClosed">
         <slot></slot>
         <template #footer>
             <el-button @click="visible = false">取消</el-button>
@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-import { shallowRef, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { shallowRef, watch, onMounted, onBeforeUnmount, nextTick, computed, type CSSProperties } from 'vue'
 import { ElLoading, type DialogInstance, type LoadingInstance } from 'element-plus'
 
 const props = defineProps({
@@ -25,7 +25,11 @@ const props = defineProps({
     width: {
         type: [String, Number],
         default: 'auto'
-    }
+    },
+    minWidth: {
+        type: [String, Number],
+        default: 480
+    },
 })
 
 const emit = defineEmits(['update:show', 'closed'])
@@ -33,6 +37,14 @@ const emit = defineEmits(['update:show', 'closed'])
 const dialogRef = shallowRef<DialogInstance>()
 const loadingRef = shallowRef<LoadingInstance>()
 const visible = shallowRef(false)
+
+const styles = computed<CSSProperties>(() => {
+    const minWidth = props.minWidth.toString()
+    if (minWidth.endsWith('%')) {
+        return { minWidth }
+    }
+    return { minWidth: minWidth === 'auto' ? minWidth : minWidth + 'px' }
+})
 
 const updateShow = () => {
     visible.value = props.show

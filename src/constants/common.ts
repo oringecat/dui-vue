@@ -1,13 +1,15 @@
 export const emptyText = '-'
 
 export enum ValueType {
-    Enum = 1, // 枚举值
-    Text = 2, // 文本
-    Number = 3, // 数值
+    Single = 1, // 单选
+    Multiple = 2, // 多选
+    Text = 3, // 文本
+    Number = 4 // 数字
 }
 
 export const valueTypeOptions: Readonly<Common.SelectOption[]> = [
-    { label: '选项', value: ValueType.Enum },
+    { label: '单选', value: ValueType.Single },
+    { label: '多选', value: ValueType.Multiple },
     { label: '文本', value: ValueType.Text },
     { label: '数字', value: ValueType.Number }
 ]

@@ -14,9 +14,6 @@
             <el-form-item label="属性名称">
                 <el-input v-model="formData.name" placeholder="请输入" />
             </el-form-item>
-            <el-form-item label="支持多选">
-                <el-switch v-model="formData.multiple" />
-            </el-form-item>
             <el-form-item label="属性枚举">
                 <app-input-tag v-model="tagValues" tag-type="primary" tag-effect="light" size="large"
                     placeholder="请输入后按回车键" />
@@ -61,7 +58,6 @@ const formData = ref<Attribute.AttributeItem>({
     name: '',
     groupId: 0,
     values: [],
-    multiple: false,
     updateTime: 0
 })
 
