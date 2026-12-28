@@ -1,0 +1,57 @@
+.dui-descriptions {
+    --table-background: #f6f7f9;
+    --table-radius: 8px;
+
+    padding: var(--block-space-md);
+
+    &:has(&__table[cellspacing='0']) {
+        padding: 24px;
+    }
+
+    &__table {
+        width: 100%;
+        table-layout: fixed;
+        border-radius: var(--table-radius);
+
+        &[cellspacing='0'] {
+            background-color: var(--table-background);
+            padding: 8px;
+        }
+    }
+
+    &__table th&__cell {
+        font-size: 16px;
+        text-align: left;
+        color: var(--color-default);
+    }
+
+    &__header {
+        font-size: 16px;
+        text-align: left;
+        padding-bottom: var(--block-space-sm);
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--table-background);
+        border-radius: var(--table-radius);
+        padding: var(--block-space-sm);
+
+        &-label {
+            font-size: 12px;
+            color: #777c85;
+        }
+
+        &-content {
+            line-height: 1.5;
+            font-weight: var(--font-weight-bold);
+            color: var(--color-default);
+            margin-top: 6px;
+        }
+    }
+
+    &__item &__header {
+        border-bottom: 1px solid #e8eaee;
+    }
+}

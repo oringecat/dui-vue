@@ -50,7 +50,7 @@ const tableColumns: TableColumn<User.AdminListItem>[] = [
     { field: 'id', label: 'ID' },
     { field: 'userName', label: '用户名' },
     { field: 'realName', label: '姓名' },
-    { field: 'status', label: '状态', formatValue: (row) => getEnableStatusLabel(row.status) },
+    { field: 'roleName', label: '角色' },
     { field: 'loginCount', label: '登录次数' },
     { field: 'loginIp', label: '登录IP' },
     { field: 'loginTime', label: '登录时间', formatValue: (row) => dayjs(row.loginTime).format('YYYY-MM-DD HH:mm:ss') },

@@ -87,6 +87,7 @@ declare namespace User {
     interface AdminListItem {
         id: number;
         roleId: number;
+        roleName: string;
         userName: string;
         realName: string;
         avatar: string;
@@ -104,6 +105,7 @@ declare namespace User {
     interface AdminDetail {
         id: number;
         roleId: number; // -1 = '超级管理员'
+        roleName: string;
         userName: string;
         realName: string;
         password: string;

@@ -90,6 +90,17 @@ export function createAdminList(options?: ApiOptions<{ req: User.AdminListReques
 }
 
 /**
+ * 获取管理员详情
+ */
+export function createAdminDetail(options?: ApiOptions<{ req: User.AdminDetailRequest; res: User.AdminDetail; }>) {
+  return http.createRequest({
+    method: 'GET',
+    url: '/admin/detail',
+    options
+  })
+}
+
+/**
  * 获取下级管理员角色列表
  */
 export function createAdminRoleList(options?: ApiOptions<{ req: User.AdminRoleRequest; res: User.AdminRoleItem[]; }>) {

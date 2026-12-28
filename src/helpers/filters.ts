@@ -1,3 +1,5 @@
+import { emptyText } from '@/constants/common'
+
 /**
  * 从数组中创建树列表
  * @param data 
@@ -84,13 +86,23 @@ export function hasValueInTree<T extends object, K extends keyof T>(data: T[], v
  */
 export function getNestedValue(obj: unknown, path: string) {
     const keys = path.split('.')
-
     for (const key of keys) {
         if (obj == null || typeof obj !== 'object') {
             return undefined
         }
         obj = (obj as Record<string, unknown>)[key]
     }
-
     return obj
+}
+
+/**
+ * 格式化文本
+ * @param value 
+ * @param suffix 
+ * @returns 
+ */
+export function formatText(value: unknown, options: { prefix?: string, suffix?: string } = {}) {
+    const { prefix = '', suffix = '' } = options
+    const text = String(value ?? '')
+    return text.trim() ? prefix + text + suffix : emptyText
 }

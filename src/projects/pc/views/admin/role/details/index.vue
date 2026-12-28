@@ -10,7 +10,7 @@ import AppDialog from '@pc/components/ui/dialog/index.vue'
 
 const props = defineProps<{
     authTitle: string
-    record?: User.AdminRoleItem
+    record: User.AdminRoleItem
 }>()
 
 const show = shallowRef(true)

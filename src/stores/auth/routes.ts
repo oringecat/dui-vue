@@ -10,7 +10,7 @@ export function getAuthRoutes(authCodes?: string[]) {
             authType: AuthType.Route,
             url: '/config',
             component: Page,
-            icon: 'Tools',
+            icon: 'Operation',
             children: [
                 {
                     code: 'attribute-list',
@@ -190,7 +190,7 @@ export function getAuthRoutes(authCodes?: string[]) {
             authType: AuthType.Route,
             url: '/user',
             component: Page,
-            icon: 'Avatar',
+            icon: 'UserFilled',
             children: [
                 {
                     code: 'user-list',
@@ -259,7 +259,7 @@ export function getAuthRoutes(authCodes?: string[]) {
             authType: AuthType.Route,
             url: '/admin',
             component: Page,
-            icon: 'Avatar',
+            icon: 'Promotion',
             children: [
                 {
                     code: 'admin-list',
