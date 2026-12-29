@@ -1,15 +1,15 @@
 <template>
-    <app-dialog :title="authTitle" :width="640" :show="show">
+    <app-dialog :title="authTitle" :width="800" :show="show">
         <app-descriptions :data="detail ?? record" :cell-fields="cellFields" v-loading="loading" />
     </app-dialog>
 </template>
 
 <script lang="ts" setup>
 import { shallowRef } from 'vue'
-import type { CellField } from '@pc/components/ui/descriptions/types'
+import type { CellField } from '@/components/descriptions/types'
 import { createAdminDetail } from '@/services/api/user'
 import AppDialog from '@pc/components/ui/dialog/index.vue'
-import AppDescriptions from '@pc/components/ui/descriptions/index.vue'
+import AppDescriptions from '@/components/descriptions/index.vue'
 
 const props = defineProps<{
     authTitle: string
@@ -26,7 +26,8 @@ const cellFields: CellField<User.AdminDetail>[] = [
     { field: 'phone', label: '手机' },
     { field: 'email', label: '邮箱' },
     { field: 'loginIp', label: '登录IP' },
-    { field: 'loginTime', label: '登录时间' }
+    { field: 'loginTime', label: '登录时间' },
+    { field: 'remark', label: '备注' }
 ]
 
 const { loading } = createAdminDetail({

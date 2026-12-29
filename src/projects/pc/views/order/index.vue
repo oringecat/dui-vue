@@ -49,7 +49,7 @@ const filterRules: FormRules = {
 const { filterOptions, queryParams } = useDataFilter<Order.OrderListRequest>({
     filters: [
         {
-            field: 'orderNumber',
+            field: 'orderNo',
             label: '订单号'
         },
         {

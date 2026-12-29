@@ -2,7 +2,8 @@ declare namespace Order {
     interface OrderListRequest {
         pageIndex: number;
         pageSize: number;
-        orderNumber?: string;
+        orderNo?: string;
+        userName?: string;
         status?: number;
         startTime?: string;
         endTime?: string;
@@ -10,9 +11,47 @@ declare namespace Order {
 
     interface OrderListItem {
         id: number;
-        userId: number;
-        orderNumber: string;
+        userName: string;
+        orderNo: string;
+        orderType: number;
         status: number;
-        orderTime: number; // 时间戳日期
+        payAmount: number;
+        orderTime: number;
+        items: OrderItem[];
+    }
+
+    interface OrderItem {
+        id: number;
+        itemNo: string;
+        title: string;
+        image: Common.UploadFile;
+        specs: string;
+        code: string;
+        price: number;
+        amount: number;
+        quantity: number;
+        isCustom: boolean; // 是否定制
+    }
+
+    /** 订单详情 */
+    interface OrderDetail {
+        id: number;
+        userId: number;
+        userName: string;
+        orderNo: string;
+        orderType: number;
+        status: number;
+        totalAmount: number; // 总金额
+        freightAmount: number; // 运费
+        discountAmount: number; // 优惠
+        payAmount: number; // 应付金额
+        paidAmount: number; // 实付金额
+        orderTime: number; // 下单时间
+        payTime: number; // 支付时间
+        shipTime: number; // 发货时间
+        receiveTime: number; // 收货时间
+        expireTime: number; // 失效时间
+        cancelTime: number; // 取消时间
+        items: OrderItem[];
     }
 }

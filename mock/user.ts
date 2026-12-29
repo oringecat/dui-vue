@@ -101,15 +101,15 @@ export default [
         url: serviceConfig.apiUrl + '/admin/list',
         method: 'get',
         rawResponse: (req, res) => {
-            const roleIds = [-1, 1000, 1100, 1110, 1120, 1200, 1300, 2000, 3000, 4000]
+            const roleIds = [1000, 1100, 1110, 1120, 1200, 1300, 2000, 3000, 4000]
 
             const data: User.AdminListItem[] = Array.from({ length: 5 }, (_, i) => {
-                const roleId = roleIds[i % roleIds.length] ?? -1
+                const roleId = roleIds[i % roleIds.length] ?? 1000
 
                 return {
                     id: 1000 + i,
                     roleId,
-                    roleName: roleId === -1 ? '超级管理员' : findRole(adminRoles, roleId)?.roleName ?? '',
+                    roleName: findRole(adminRoles, roleId)?.roleName ?? '',
                     userName: `admin${String(i + 1).padStart(2, '0')}`,
                     realName: '@cname()',
                     avatar: `https://picsum.photos/seed/admin${i + 1}`,
@@ -134,15 +134,15 @@ export default [
         rawResponse: (req, res) => {
             const detail: User.AdminDetail = {
                 id: 1000,
-                roleId: -1,
-                roleName: '超级管理员',
+                roleId: 1000,
+                roleName: '运营中心',
                 userName: 'admin01',
                 realName: '张三',
                 password: 'e10adc3949ba59abbe56e057f20f883e',
                 phone: '13800138000',
                 email: 'admin01@example.com',
                 avatar: 'https://picsum.photos/seed/admin1',
-                remark: '系统默认超级管理员',
+                remark: '',
                 status: 1,
                 loginIp: '192.168.1.100',
                 loginTime: 1766880000000,

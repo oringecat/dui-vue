@@ -1,6 +1,6 @@
 <template>
     <app-dialog :title="authTitle" :width="800" :show="show">
-        <el-form class="el-form--horizontal" :model="formData" label-width="auto">
+        <el-form class="el-form--horizontal" :model="formData" label-width="auto" label-position="top">
             <el-form-item label="用户名">
                 <el-input v-model="formData.userName" placeholder="请输入" />
             </el-form-item>
@@ -11,11 +11,8 @@
                 <el-input v-model="formData.realName" placeholder="请输入" />
             </el-form-item>
             <el-form-item label="角色">
-                <el-select v-model="formData.roleId" placeholder="请选择">
-                    <template v-for="role in roleList" :key="role.id">
-                        <el-option :label="role.roleName" :value="role.id" />
-                    </template>
-                </el-select>
+                <el-tree-select :data="roleList" v-model="formData.roleId" node-key="id" :props="{ label: 'roleName' }"
+                    placeholder="请选择" default-expand-all highlight-current check-strictly />
             </el-form-item>
             <el-form-item label="手机">
                 <el-input v-model="formData.phone" placeholder="请输入" />

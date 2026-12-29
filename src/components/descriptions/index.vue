@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<{
     column?: number
     spacing?: boolean // 间距模式
 }>(), {
-    spacing: true
+    spacing: false
 })
 
 const columnCount = computed(() => props.column ?? (props.spacing ? 2 : 3))

@@ -30,6 +30,28 @@
     }
 }
 
+.g-order {
+    padding: var(--block-space-md);
+
+    &-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        td {
+            border: 1px solid var(--el-border-color-lighter);
+            padding: var(--block-space-sm);
+        }
+
+        &__head {
+            background-color: var(--el-fill-color-light);
+        }
+
+        &__gap {
+            height: var(--block-space-md);
+        }
+    }
+}
+
 .g-wangeditor {
     z-index: 2;
     border: 1px solid var(--el-border-color);
