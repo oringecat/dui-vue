@@ -37,7 +37,7 @@ export default [
                         userName: `用户${i + 1}`,
                         orderNo: String(Math.floor(1000000000 + Math.random() * 9000000000)), // 随机订单号
                         orderType: randomInt(1, 3),
-                        orderStatus: randomInt(0, 7),
+                        orderStatus: randomInt(0, 6),
                         payStatus: randomInt(0, 3),
                         afterSaleStatus: randomInt(0, 8),
                         currency: i % 2 ? 'USD' : 'CNY',

@@ -79,7 +79,6 @@ const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDat
 })
 
 const { loading, fetch } = createOrderList({
-    manual: true,
     data: {
         pageSize: pageSize.value,
         pageIndex: pageIndex.value

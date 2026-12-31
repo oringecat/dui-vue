@@ -53,6 +53,7 @@ declare namespace Order {
         discountAmount: number; // 优惠
         payAmount: number; // 应付金额
         paidAmount: number; // 实付金额
+        closeReason:string; // 关闭原因
         orderTime: number; // 下单时间
         payTime: number; // 支付时间
         shipTime: number; // 发货时间

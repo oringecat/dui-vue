@@ -32,6 +32,19 @@
                 <div class="dui-page__header-right g-flex">
                     <el-dropdown trigger="click">
                         <div class="dui-page__user">
+                            <span>{{ getLanguageLabel(locale) }}</span>
+                            <app-icon icon="ArrowDown" />
+                        </div>
+                        <template #dropdown>
+                            <template v-for="item in languageOptions" :key="item.value">
+                                <el-dropdown-item @click="setLocale(item.value)">
+                                    {{ item.label }}
+                                </el-dropdown-item>
+                            </template>
+                        </template>
+                    </el-dropdown>
+                    <el-dropdown trigger="click">
+                        <div class="dui-page__user">
                             <span>{{ `${loginStore.loginInfo.realName}(${loginStore.loginInfo.userName})` }}</span>
                             <app-icon icon="ArrowDown" />
                         </div>
@@ -68,6 +81,8 @@
 import { shallowRef, reactive, computed, onMounted, onBeforeUnmount, type Component } from 'vue'
 import { useRoute, useRouter, type RouteLocationNormalized } from 'vue-router'
 import type { SplitterInstance } from 'element-plus'
+import { languageOptions, getLanguageLabel } from '@/constants/common'
+import { locale, setLocale } from '@/locales'
 import { useAuthStore } from '@/stores/auth'
 import { useLoginStore } from '@/stores/login'
 import { useHistoryStore } from '@pc/router/history'

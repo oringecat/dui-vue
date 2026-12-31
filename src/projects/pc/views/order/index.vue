@@ -22,7 +22,7 @@
 <script lang="ts" setup>
 import { shallowRef, computed, defineAsyncComponent } from 'vue'
 import { type FormRules } from 'element-plus'
-import { OrderStatus, orderStatusOptions, payStatusOptions } from '@/constants/status'
+import { OrderStatus, orderStatusOptions } from '@/constants/status'
 import { useDataFilter } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
 import AppFilter from '@pc/components/ui/form-filter/index.vue'
@@ -52,11 +52,6 @@ const { filterOptions, queryParams } = useDataFilter<Order.OrderListRequest>({
         {
             field: 'orderNo',
             label: '订单号'
-        },
-        {
-            field: 'payStatus',
-            label: '付款状态',
-            options: () => payStatusOptions.value
         },
         {
             field: 'orderStatus',

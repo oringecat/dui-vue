@@ -21,37 +21,35 @@ export const { options: shelfStatusOptions, getLabel: getShelfStatusLabel } = cr
 ])
 
 export enum PayStatus {
-    Unpaid = 0, // 待付款
+    Unpaid = 0, // 未付款
     Paying = 1, // 付款中
     Paid = 2, // 已付款
     PayFailed = 3 // 付款失败
 }
 
 export const { options: payStatusOptions, getLabel: getPayStatusLabel } = createOptions<PayStatus>([
-    { label: '待付款', value: PayStatus.Unpaid },
+    { label: '未付款', value: PayStatus.Unpaid },
     { label: '付款中', value: PayStatus.Paying },
     { label: '已付款', value: PayStatus.Paid },
     { label: '付款失败', value: PayStatus.PayFailed }
 ])
 
 export enum OrderStatus {
-    Auditing = 0, // 审核中
-    Rejected = 1, // 审核未通过
+    Pending = 0, // 待审核
+    PendingPayment = 1, // 待付款
     PendingShipment = 2, // 待发货
     PartiallyShipped = 3, // 部分发货
     Shipped = 4, // 已发货
-    Cancelled = 5, // 已取消
-    Completed = 6, // 已完成
-    Closed = 7 // 已关闭
+    Completed = 5, // 已完成
+    Closed = 6 // 已关闭
 }
 
 export const { options: orderStatusOptions, getLabel: getOrderStatusLabel } = createOptions<OrderStatus>([
-    { label: '审核中', value: OrderStatus.Auditing, visible: false },
-    { label: '审核未通过', value: OrderStatus.Rejected, visible: false },
+    { label: '待审核', value: OrderStatus.Pending, visible: false },
+    { label: '待付款', value: OrderStatus.PendingPayment },
     { label: '待发货', value: OrderStatus.PendingShipment },
     { label: '部分发货', value: OrderStatus.PartiallyShipped },
     { label: '已发货', value: OrderStatus.Shipped },
-    { label: '已取消', value: OrderStatus.Cancelled },
     { label: '已完成', value: OrderStatus.Completed },
     { label: '已关闭', value: OrderStatus.Closed }
 ])
