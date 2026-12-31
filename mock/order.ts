@@ -39,7 +39,7 @@ export default [
                         orderType: randomInt(1, 3),
                         orderStatus: randomInt(0, 6),
                         payStatus: randomInt(0, 3),
-                        afterSaleStatus: randomInt(0, 8),
+                        afterSaleCount: randomInt(0, 3),
                         currency: i % 2 ? 'USD' : 'CNY',
                         payAmount: items.reduce((total, item) => total + item.amount, 0),
                         orderTime: Date.now() - Math.floor(Math.random() * 90 * 24 * 60 * 60 * 1000),

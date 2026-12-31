@@ -19,6 +19,9 @@
                                     <dt>{{ item.title }}</dt>
                                     <dd>规格：{{ item.specs }}</dd>
                                     <dd v-if="item.code">编码：{{ item.code }}</dd>
+                                    <dd v-if="item.isCustom">
+                                        <el-tag type="warning">定制</el-tag>
+                                    </dd>
                                 </dl>
                             </div>
                             <div class="g-order-goods__total">

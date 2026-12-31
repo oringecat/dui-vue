@@ -5,7 +5,6 @@ declare namespace Order {
         orderNo?: string;
         userName?: string;
         orderStatus?: number;
-        payStatus?: number;
         startTime?: string;
         endTime?: string;
     }
@@ -17,7 +16,7 @@ declare namespace Order {
         orderType: number;
         orderStatus: number;
         payStatus: number;
-        afterSaleStatus: number;
+        afterSaleCount: number;
         currency: string;
         payAmount: number;
         orderTime: number;
@@ -46,7 +45,7 @@ declare namespace Order {
         orderType: number;
         orderStatus: number;
         payStatus: number;
-        afterSaleStatus: number;
+        afterSaleCount: number; // 售后次数
         currency: string;
         totalAmount: number; // 总金额
         freightAmount: number; // 运费

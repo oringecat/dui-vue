@@ -54,6 +54,10 @@ const { filterOptions, queryParams } = useDataFilter<Order.OrderListRequest>({
             label: '订单号'
         },
         {
+            field: 'userName',
+            label: '用户名'
+        },
+        {
             field: 'orderStatus',
             label: '订单状态',
             options: () => orderStatusOptions.value
