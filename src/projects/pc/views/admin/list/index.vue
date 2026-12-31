@@ -62,7 +62,7 @@ const { filterOptions, queryParams } = useDataFilter<User.AdminListRequest>({
         {
             field: 'status',
             label: '状态',
-            options: () => enableStatusOptions
+            options: () => enableStatusOptions.value
         },
         {
             field: 'userName',

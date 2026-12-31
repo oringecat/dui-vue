@@ -4,7 +4,8 @@ declare namespace Order {
         pageSize: number;
         orderNo?: string;
         userName?: string;
-        status?: number;
+        orderStatus?: number;
+        payStatus?: number;
         startTime?: string;
         endTime?: string;
     }
@@ -14,7 +15,10 @@ declare namespace Order {
         userName: string;
         orderNo: string;
         orderType: number;
-        status: number;
+        orderStatus: number;
+        payStatus: number;
+        afterSaleStatus: number;
+        currency: string;
         payAmount: number;
         orderTime: number;
         items: OrderItem[];
@@ -40,7 +44,10 @@ declare namespace Order {
         userName: string;
         orderNo: string;
         orderType: number;
-        status: number;
+        orderStatus: number;
+        payStatus: number;
+        afterSaleStatus: number;
+        currency: string;
         totalAmount: number; // 总金额
         freightAmount: number; // 运费
         discountAmount: number; // 优惠

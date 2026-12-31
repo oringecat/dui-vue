@@ -22,6 +22,7 @@
 <script lang="ts" setup>
 import { shallowRef, computed, defineAsyncComponent } from 'vue'
 import { type FormRules } from 'element-plus'
+import { OrderStatus, orderStatusOptions, payStatusOptions } from '@/constants/status'
 import { useDataFilter } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
 import AppFilter from '@pc/components/ui/form-filter/index.vue'
@@ -53,19 +54,19 @@ const { filterOptions, queryParams } = useDataFilter<Order.OrderListRequest>({
             label: '订单号'
         },
         {
-            field: 'status',
-            label: '状态',
-            options: () => [
-                { label: '待付款', value: 1 },
-                { label: '待发货', value: 2 },
-                { label: '待收货', value: 3 },
-                { label: '已完成', value: 4 }
-            ]
+            field: 'payStatus',
+            label: '付款状态',
+            options: () => payStatusOptions.value
+        },
+        {
+            field: 'orderStatus',
+            label: '订单状态',
+            options: () => orderStatusOptions.value
         },
         {
             field: ['startTime', 'endTime'],
             label: '日期',
-            visibility: (qs) => qs.status === 4
+            visibility: (qs) => qs.orderStatus === OrderStatus.Completed
         },
     ],
     buttons: [
@@ -75,7 +76,7 @@ const { filterOptions, queryParams } = useDataFilter<Order.OrderListRequest>({
 })
 
 const buildQueryParams = (qs: Partial<Order.OrderListRequest>) => {
-    if (qs.status === 4) {
+    if (qs.orderStatus === OrderStatus.Completed) {
         const [startTime, endTime] = dateValue.value || []
         qs.startTime = startTime
         qs.endTime = endTime

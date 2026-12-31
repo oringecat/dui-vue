@@ -50,6 +50,36 @@
             height: var(--block-space-md);
         }
     }
+
+    &-goods {
+        display: flex;
+        gap: var(--block-space-sm);
+
+        &__image {
+            .el-image {
+                width: 64px;
+                height: 64px;
+            }
+        }
+
+        &__info {
+            flex: 1;
+
+            dl {
+                dd {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        &__total {
+            display: flex;
+
+            >span {
+                min-width: 100px;
+            }
+        }
+    }
 }
 
 .g-wangeditor {

@@ -1,0 +1,18 @@
+{
+    "common": {
+        "valueType": {
+            "single": "Single",
+            "multiple": "Multiple",
+            "text": "Text",
+            "number": "Number"
+        },
+        "enableStatus": {
+            "enabled": "Enabled",
+            "disabled": "Disabled"
+        },
+        "shelfStatus": {
+            "up": "On sale",
+            "down": "Off shelf"
+        }
+    }
+}

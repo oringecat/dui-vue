@@ -3,28 +3,42 @@
         <table class="g-order-table" cellspacing="0" cellpadding="0">
             <tbody v-for="(order, i) in dataList" :key="order.id">
                 <tr class="g-order-table__head">
-                    <td :colspan="hasRestAction ? 7 : 6">
+                    <td :colspan="hasRestAction ? 5 : 4">
                         <span>订单号：{{ order.orderNo }}</span>
                         <span>下单日期：{{ dayjs(order.orderTime).format('YYYY-MM-DD HH:mm:ss') }}</span>
                     </td>
                 </tr>
-                <tr class="g-order-table__row" v-for="(item, n) in order.items" :key="item.id">
+                <tr v-for="(item, n) in order.items" :key="item.id">
                     <td>
-                        <div class="">
-                            <el-image :src="item.image.url" fit="cover" />
-                            <ul>
-                                <li>{{ item.title }}</li>
-                                <li>{{ item.specs }}</li>
-                                <li>{{ item.code }}</li>
-                            </ul>
+                        <div class="g-order-goods">
+                            <div class="g-order-goods__image">
+                                <el-image :src="item.image.url" fit="cover" />
+                            </div>
+                            <div class="g-order-goods__info">
+                                <dl>
+                                    <dt>{{ item.title }}</dt>
+                                    <dd>规格：{{ item.specs }}</dd>
+                                    <dd v-if="item.code">编码：{{ item.code }}</dd>
+                                </dl>
+                            </div>
+                            <div class="g-order-goods__total">
+                                <app-amount :currency="order.currency" :value="item.price"
+                                    :options="{ showSymbol: true }" />
+                                <span>×{{ item.quantity }}</span>
+                            </div>
                         </div>
                     </td>
-                    <td>{{ formatNumber(item.price) }}</td>
-                    <td>{{ item.quantity }}</td>
                     <template v-if="n === 0">
-                        <td :rowspan="order.items.length">{{ order.userName }}</td>
-                        <td :rowspan="order.items.length">{{ order.status }}</td>
-                        <td :rowspan="order.items.length">{{ formatNumber(order.payAmount) }}</td>
+                        <td :rowspan="order.items.length">
+                            {{ order.userName }}
+                        </td>
+                        <td :rowspan="order.items.length">
+                            {{ getOrderStatusLabel(order.orderStatus) }}
+                        </td>
+                        <td :rowspan="order.items.length">
+                            <app-amount :currency="order.currency" :value="order.payAmount"
+                                :options="{ showSymbol: true }" />
+                        </td>
                         <td :rowspan="order.items.length" v-if="hasRestAction">
                             <app-action type="link" :actions="getRestActions(order, i)" />
                         </td>
@@ -42,13 +56,14 @@
 </template>
 
 <script lang="ts" setup>
-import { formatNumber } from '@/helpers/number'
+import { getOrderStatusLabel } from '@/constants/status'
 import { createOrderList } from '@/services/api/order'
 import { useDataTable } from '@/composables/datatable'
 import { useAuthComponents } from '@/composables/auth-components'
 import dayjs from 'dayjs'
 import AppPagination from '@pc/components/ui/pagination/index.vue'
 import AppAction from '@pc/components/ui/action/index.vue'
+import AppAmount from '@/components/amount/index.vue'
 
 const props = defineProps<{
     componentId: string
@@ -59,7 +74,9 @@ const { actionComponent, hasRestAction, getRestActions } = useAuthComponents({
     authCode: props.componentId
 })
 
-const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDataTable<Order.OrderListItem>()
+const { dataList, pageIndex, pageSize, pageTotal, toPage, updateItems } = useDataTable<Order.OrderListItem>({
+    pageSize: 10
+})
 
 const { loading, fetch } = createOrderList({
     manual: true,

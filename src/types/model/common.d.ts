@@ -9,5 +9,6 @@ declare namespace Common {
     interface SelectOption<T = number> {
         label: string;
         value: T;
+        visible?: boolean;
     }
 }

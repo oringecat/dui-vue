@@ -73,7 +73,7 @@ const { filterOptions, queryParams } = useDataFilter<Product.ProductListRequest>
         {
             field: 'status',
             label: '状态',
-            options: () => shelfStatusOptions
+            options: () => shelfStatusOptions.value
         }
     ],
     buttons: [

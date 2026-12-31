@@ -42,7 +42,7 @@ export interface FilterField<T, K extends keyof T> {
     required?: boolean;
     width?: number;
     visibility?: (params: Partial<T>) => boolean; // 控制元素显示或隐藏
-    options?: (params: Partial<T>) => Readonly<Common.SelectOption<NonNullable<T[K]>>[]>;
+    options?: (params: Partial<T>) => Common.SelectOption<NonNullable<T[K]>>[];
     onChange?: (value?: T[K]) => void;
 }
 

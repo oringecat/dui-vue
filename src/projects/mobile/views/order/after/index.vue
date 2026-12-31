@@ -14,7 +14,7 @@ import { shallowRef } from 'vue'
 import AppPopup from '@mobile/components/ui/popup/index.vue'
 
 defineProps<{
-    show: boolean;
+    show: boolean
 }>()
 
 const emit = defineEmits<{

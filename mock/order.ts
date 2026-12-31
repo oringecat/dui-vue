@@ -17,14 +17,14 @@ export default [
                         return {
                             id: 2000 + i * 10 + j,
                             itemNo: String(Math.floor(10000000000 + Math.random() * 90000000000)),
-                            title: `商品 ${productId}`,
+                            title: '@ctitle(10,20)',
                             image: {
                                 name: `product${productId}.png`,
                                 url: `https://picsum.photos/seed/product${productId}`,
                                 width: 300,
                                 height: 300
                             },
-                            specs: '颜色：极光蓝；容量：256GB',
+                            specs: '极光蓝-256GB',
                             code: `SKU-${productId}-01`,
                             price,
                             amount: price * quantity,
@@ -37,7 +37,10 @@ export default [
                         userName: `用户${i + 1}`,
                         orderNo: String(Math.floor(1000000000 + Math.random() * 9000000000)), // 随机订单号
                         orderType: randomInt(1, 3),
-                        status: randomInt(1, 4),
+                        orderStatus: randomInt(0, 7),
+                        payStatus: randomInt(0, 3),
+                        afterSaleStatus: randomInt(0, 8),
+                        currency: i % 2 ? 'USD' : 'CNY',
                         payAmount: items.reduce((total, item) => total + item.amount, 0),
                         orderTime: Date.now() - Math.floor(Math.random() * 90 * 24 * 60 * 60 * 1000),
                         items

@@ -1,4 +1,4 @@
-import { createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createWebHashHistory, type RouteRecordRaw } from 'vue-router'
 import { useHistoryStore } from './history'
 import { useAuthStore } from '@/stores/auth'
 import serviceConfig from '@/services/config'
@@ -34,7 +34,7 @@ export default function createRouter() {
   ]
 
   const router = historyStore.create({
-    history: createWebHistory(import.meta.env.BASE_URL),
+    history: createWebHashHistory(),
     routes
   })
 

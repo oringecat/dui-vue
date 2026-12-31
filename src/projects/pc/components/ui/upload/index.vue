@@ -42,7 +42,7 @@
 <script lang="ts" setup>
 import { shallowRef, reactive, computed } from 'vue'
 import type { ComponentSize, ListType } from 'element-plus'
-import { ImageTypes } from '@/constants/common'
+import { imageTypes } from '@/constants/common'
 import { uploadFile } from '@/services/api/common'
 import imageCompression from 'browser-image-compression'
 import AppIcon from '@pc/components/ui/icon/index.vue'
@@ -127,7 +127,7 @@ const handleUpload = async (event: Event) => {
                 let target = file
 
                 // 上传前压缩图片
-                if (ImageTypes.includes(file.type)) {
+                if (imageTypes.includes(file.type)) {
                     target = await imageCompression(file, {
                         maxSizeMB: 1,
                         maxWidthOrHeight: 1920,
